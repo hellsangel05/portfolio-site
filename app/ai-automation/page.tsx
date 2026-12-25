@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "AI & Automation | Web, CRM, Paid Media",
-  description: "Hands-on work by Angel Gonzalez across Meta Ads Manager, CRM implementation, Voice AI, web development and customer workflow automation.",
+  title: "AI & Automation | Voice AI and CRM Workflows",
+  description: "Explore how Angel Gonzalez configured a voice receptionist for ADGO Studios and connected quote requests to a CRM for Aurora Pool & Spa.",
   alternates: { canonical: "/ai-automation" },
   openGraph: {
     type: "website",
@@ -26,6 +26,7 @@ type SystemLink = { text: string; href: string };
 
 const systems: {
   area: string;
+  id?: string;
   title: string;
   detail: string;
   evidence: string[];
@@ -34,32 +35,33 @@ const systems: {
 }[] = [
   {
     area: "Conversational AI",
-    title: "Luna: an AI phone receptionist",
-    detail: "Configured Luna, ADGO Studios' AI receptionist, with a business knowledge base and appointment calendar. Developed call-handling logic for service questions, lead qualification, booking options, and live follow-up, then tested conversations and responses. AI chat assistants on adgostudios.com and the Aurora Pool & Spa site handle the same first response over website chat.",
-    evidence: ["Voice AI (GoHighLevel)", "AI agent configuration", "Knowledge bases", "Call routing", "Appointment scheduling", "Conversation testing"],
+    title: "Luna, ADGO’s AI receptionist",
+    detail: "I configured and tested how Luna answers service questions, collects caller details and handles appointment requests. ADGO’s current setup starts with the free website offer. A caller who wants to speak to the team can schedule an intro call or leave a message. HighLevel is set to save a call summary on the contact record and alert the team.",
+    evidence: ["GoHighLevel Voice AI", "Conversation testing", "Calendar integration", "Contact notes"],
     image: {
       src: "/media/automation/luna.jpg",
       alt: "Website chat assistants on adgostudios.com and the Aurora Pool & Spa site, with the Luna phone number from an ADGO ad",
-      caption: "Website chat on adgostudios.com and the Aurora site, and Luna's line as it appears in ADGO's ads.",
+      caption: "Website chat examples and an ADGO ad featuring Luna’s business line.",
     },
     links: [
-      { text: "Call Luna: (818) 418-8794", href: "tel:+18184188794" },
-      { text: "Chat on adgostudios.com", href: "https://adgostudios.com/" },
+      { text: "Explore sample calls", href: "#luna" },
+      { text: "ADGO case study", href: "/work/adgo-studios" },
     ],
   },
   {
     area: "CRM and intake",
-    title: "CRM implementation, lead capture & scheduling",
-    detail: "Implemented CRM lead intake to capture website inquiries, organize contact records, send follow-up notifications, and connect consultation calendars. Designed the intake experience around the information a business needs to respond efficiently, including the separate SMS consent required for text follow-up.",
+    id: "intake",
+    title: "A quote request for Aurora Pool & Spa",
+    detail: "I connected Aurora’s website form to its CRM so the team could review an inquiry, follow up and arrange an inspection. A quote request creates a lead. The customer still needs to agree on a time. The form gives customers separate choices for service updates and marketing texts, and they can request a quote without opting into either.",
     evidence: ["CRM configuration (GoHighLevel)", "Contact & lead management", "Lead capture forms", "SMS consent & opt-in", "Calendar / appointment booking", "Automated acknowledgments"],
     image: {
       src: "/media/automation/crm-intake.jpg",
       alt: "ADGO Studios quote form on desktop and Aurora Pool & Spa quote form on mobile, both with SMS consent options",
-      caption: "Quote forms on adgostudios.com and the Aurora site, each feeding the CRM with separate transactional and marketing SMS consent.",
+      caption: "ADGO’s desktop quote form and Aurora’s mobile form with separate text consent options.",
     },
     links: [
-      { text: "ADGO quote form", href: "https://adgostudios.com/estimate.html" },
-      { text: "Aurora quote form", href: "https://aurorapoolspa.com/contact/" },
+      { text: "Watch the Aurora walkthrough", href: "/work/aurora-pool-spa#walkthrough" },
+      { text: "View the live quote form", href: "https://aurorapoolspa.com/contact/" },
     ],
   },
   {
@@ -91,12 +93,23 @@ const systems: {
   },
 ];
 
-const steps = [
-  ["Reach someone.", "Build the message and creative in Meta Ads Manager, with a clear offer and relevant audience."],
-  ["Give them somewhere to go.", "A mobile-friendly landing page explains the service and presents a straightforward action."],
-  ["Capture the request.", "A CRM-connected form collects useful information for the next step."],
-  ["Respond and schedule.", "CRM workflows, a booking calendar, or the AI receptionist route the inquiry."],
-  ["Check the handoff.", "Test the experience, review tracking, and fix where customers get stuck."],
+const scenarios = [
+  {
+    caller: "I’d like the free website. I don’t have a site yet.",
+    response: "Luna asks for the caller’s name, business and email, then reads the email back. She lets the caller know the team will request a logo and photos by email.",
+    check: "Skip the website question because the caller already answered it.",
+  },
+  {
+    caller: "Can I talk to Angel about running ads?",
+    response: "Luna offers a call through the ADGO Studios Intro Call calendar. If the caller prefers a message, she asks for a name, callback number and the reason for calling.",
+    check: "Keep a callback request separate from a confirmed appointment.",
+  },
+  {
+    caller: "¿Cuánto cuesta después de los primeros 14 días?",
+    response: "Después de los 14 días gratis, el plan cuesta $297 al mes. Puedes cancelar cuando quieras y conservar tu página web.",
+    check: "Stay in Spanish, explain the recurring price and make the cancellation terms clear.",
+    spanish: true,
+  },
 ];
 
 const toolkit = [
@@ -108,7 +121,7 @@ const toolkit = [
 
 function SystemLinkItem({ link }: { link: SystemLink }) {
   if (link.href.startsWith("/")) return <Link href={link.href}>{link.text}</Link>;
-  if (link.href.startsWith("tel:")) return <a href={link.href}>{link.text}</a>;
+  if (link.href.startsWith("#")) return <a href={link.href}>{link.text}</a>;
   return <a href={link.href} target="_blank" rel="noopener noreferrer">{link.text}</a>;
 }
 
@@ -118,27 +131,50 @@ export default function AutomationPage() {
       <div className="section-shell practice-hero">
         <Link className="practice-back" href="/">Portfolio</Link>
         <p className="practice-kicker">AI & Automation</p>
-        <h1>Business problems.<br/><span>Working systems.</span></h1>
-        <p className="practice-lead">I develop websites, launch digital campaigns, and connect CRM and AI tools into customer-facing workflows. My work covers the details from first inquiry to follow-up, booking, and technical delivery.</p>
+        <h1>Voice AI and<br/><span>lead intake.</span></h1>
+        <p className="practice-lead">I’m Angel Gonzalez, co-founder of ADGO Studios. I configured Luna, our AI phone receptionist, and connected a pool company’s quote form to its CRM. In both projects, I focused on getting the team enough information to follow up without making customers repeat themselves.</p>
         <div className="practice-hero-links">
-          <a href="https://adgostudios.com/" target="_blank" rel="noopener noreferrer">ADGO Studios website</a>
-          <a href="tel:+18184188794">Call Luna, the AI receptionist</a>
-          <Link href="/creative-ai">Creative AI work</Link>
+          <a href="#luna">Explore three sample calls</a>
+          <a href="#intake">See the Aurora workflow</a>
+          <Link href="/resume">Résumé</Link>
         </div>
       </div>
 
-      <figure className="automation-hero-media section-shell">
+      <section className="practice-contrast" id="luna" aria-labelledby="call-title" style={{ scrollMarginTop: "4rem" }}>
+        <div className="section-shell practice-contrast-grid">
+          <div>
+            <p className="practice-kicker">Luna / ADGO Studios</p>
+            <h2 id="call-title">How Luna handles a call</h2>
+          </div>
+          <div>
+            <p>Open a sample request to see how Luna should respond and what I’d check. These are written examples. No calls, contact records or appointments are created.</p>
+            <div style={{ marginTop: "1.5rem" }}>
+              {scenarios.map(({ caller, response, check, spanish }) => (
+                <details key={caller} style={{ borderTop: "1px solid #435877" }}>
+                  <summary style={{ paddingBlock: "1.25rem", cursor: "pointer", color: "#eaf2ff", fontWeight: 650, lineHeight: 1.5 }}>
+                    <span lang={spanish ? "es" : "en"}>“{caller}”</span>
+                  </summary>
+                  <p lang={spanish ? "es" : "en"} style={{ color: "#d1dced", lineHeight: 1.65 }}>{response}</p>
+                  <p style={{ marginBlock: "1rem 1.5rem", color: "#b8cce7", lineHeight: 1.6 }}><strong style={{ color: "#8fb9ff" }}>Test point</strong> — {check}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <figure className="automation-hero-media section-shell" style={{ marginTop: "3rem" }}>
         <div className="automation-media">
           <Image src="/media/automation/journey.jpg" alt="adgostudios.com with the AI chat assistant open, beside the GoHighLevel booking calendar on mobile" fill priority sizes="(max-width: 1600px) 100vw, 1600px" />
         </div>
-        <figcaption>adgostudios.com with its AI chat assistant, and the GoHighLevel booking calendar it hands off to.</figcaption>
+        <figcaption>ADGO’s website chat and the consultation calendar in GoHighLevel.</figcaption>
       </figure>
 
       <section className="practice-section section-shell" aria-labelledby="systems-title">
-        <header className="practice-section-header"><p>Selected systems</p><h2 id="systems-title">What I&apos;ve worked on</h2></header>
+        <header className="practice-section-header"><p>Selected systems</p><h2 id="systems-title">What I implemented</h2></header>
         <div className="automation-systems">
           {systems.map((item) => (
-            <article className="automation-system" key={item.title}>
+            <article className="automation-system" id={item.id} style={{ scrollMarginTop: "6rem" }} key={item.title}>
               <figure>
                 <div className="automation-media">
                   <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 900px) 100vw, 55vw" />
@@ -154,18 +190,6 @@ export default function AutomationPage() {
               </div>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section className="practice-contrast">
-        <div className="section-shell practice-contrast-grid">
-          <div><p className="practice-kicker">How it fits together</p><h2>From a campaign to a conversation.</h2></div>
-          <div>
-            <p>I design the full customer journey: targeted creative, a clear landing page, lead capture, responsive follow-up, and conversion tracking.</p>
-            <ol className="practice-steps">
-              {steps.map(([title, body]) => <li key={title}><strong>{title}</strong><span>{body}</span></li>)}
-            </ol>
-          </div>
         </div>
       </section>
 
